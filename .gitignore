@@ -162,3 +162,12 @@ cython_debug/
 wandb
 checkpoints
 results
+
+# Mac stuff
+**/.DS_Store
+
+# VS Code
+.vscode/
+
+# uv
+uv.lock
