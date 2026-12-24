@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=first-plr-run
-#SBATCH --partition=L40S-DSA,RTXA6000,L40S,A100-PCI,A100-40GB,A100-80GB,A100-RP,V100-32GB,RTX3090,batch
+#SBATCH --partition=L40S-DSA,RTXA6000,L40S,A100-PCI,A100-40GB,A100-80GB,A100-RP,RTX3090,batch
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --gpus=1
@@ -17,7 +17,7 @@ set -euo pipefail
 WANDB_API_KEY="$(cat "${HOME}/.config/wandb_key")"
 export WANDB_API_KEY
 srun -K \
-  --container-image=/enroot/nvcr.io_nvidia_jax_24.10-py3.sqsh \
+  --container-image=/enroot/nvcr.io_nvidia_jax_26.12-py3.sqsh \
   --container-workdir="${SLURM_SUBMIT_DIR}" \
   --container-mounts="/netscratch/${USER}:/netscratch/${USER}" \
   bash scripts/run.sh
