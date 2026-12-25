@@ -9,6 +9,8 @@
 #SBATCH --time=01:00:00
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=mosh03@dfki.de
 set -euo pipefail
 
 # wandb: read the API key from a private file on Pegasus (mode 600, never in git).
