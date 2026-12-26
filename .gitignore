@@ -171,3 +171,6 @@ results
 
 # uv
 uv.lock
+
+# training logs
+logs/
