@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=first-plr-run
+#SBATCH --job-rname=first-plr-un
 #SBATCH --partition=L40S-DSA,RTXA6000,L40S,A100-PCI,A100-40GB,A100-80GB,A100-RP,RTX3090,batch
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -7,8 +7,8 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=01:00:00
-#SBATCH --output=logs/%x-%j.out
-#SBATCH --error=logs/%x-%j.err
+#SBATCH --output=logs/%j.out
+#SBATCH --error=logs/%j.err
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=mosh03@dfki.de
 set -euo pipefail

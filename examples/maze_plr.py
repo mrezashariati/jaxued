@@ -477,6 +477,9 @@ def train_state_to_log_dict(
                 sampler["levels"].wall_map.sum(axis=(1, 2)) * idx
             ).sum()
             / s,
+            "level_sampler/replay_batch_mean_walls": train_state.replay_last_level_batch.wall_map.sum(
+                axis=(1, 2)
+            ).mean(),
         },
         "info": {
             "num_dr_updates": train_state.num_dr_updates,
