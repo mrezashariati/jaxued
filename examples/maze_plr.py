@@ -529,7 +529,10 @@ def main(config=None, project="JAXUED_TEST"):
         log_dict = {
             "num_updates": stats["update_count"],
             "num_env_steps": env_steps,
-            "sps": env_steps / stats["time_delta"],
+            "sps": (
+                config["eval_freq"] * config["num_train_envs"] * config["num_steps"]
+            )
+            / stats["time_delta"],
         }
 
         # evaluation performance
