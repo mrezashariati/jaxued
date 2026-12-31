@@ -1,0 +1,42 @@
+python examples/maze_plr.py --run_name control --seed 0
+python examples/maze_plr.py --run_name control --seed 1
+python examples/maze_plr.py --run_name control --seed 2
+python examples/maze_plr.py --run_name score-pvl --score_function pvl --seed 0
+python examples/maze_plr.py --run_name score-pvl --score_function pvl --seed 1
+python examples/maze_plr.py --run_name score-pvl --score_function pvl --seed 2
+python examples/maze_plr.py --run_name replay-0.5 --replay_prob 0.5 --seed 0
+python examples/maze_plr.py --run_name replay-0.5 --replay_prob 0.5 --seed 1
+python examples/maze_plr.py --run_name replay-0.5 --replay_prob 0.5 --seed 2
+python examples/maze_plr.py --run_name replay-0.95 --replay_prob 0.95 --seed 0
+python examples/maze_plr.py --run_name replay-0.95 --replay_prob 0.95 --seed 1
+python examples/maze_plr.py --run_name replay-0.95 --replay_prob 0.95 --seed 2
+python examples/maze_plr.py --run_name stale-0.1 --staleness_coeff 0.1 --seed 0
+python examples/maze_plr.py --run_name stale-0.1 --staleness_coeff 0.1 --seed 1
+python examples/maze_plr.py --run_name stale-0.1 --staleness_coeff 0.1 --seed 2
+python examples/maze_plr.py --run_name stale-0.6 --staleness_coeff 0.6 --seed 0
+python examples/maze_plr.py --run_name stale-0.6 --staleness_coeff 0.6 --seed 1
+python examples/maze_plr.py --run_name stale-0.6 --staleness_coeff 0.6 --seed 2
+python examples/maze_plr.py --run_name temp-0.1 --temperature 0.1 --seed 0
+python examples/maze_plr.py --run_name temp-0.1 --temperature 0.1 --seed 1
+python examples/maze_plr.py --run_name temp-0.1 --temperature 0.1 --seed 2
+python examples/maze_plr.py --run_name temp-1.0 --temperature 1.0 --seed 0
+python examples/maze_plr.py --run_name temp-1.0 --temperature 1.0 --seed 1
+python examples/maze_plr.py --run_name temp-1.0 --temperature 1.0 --seed 2
+python examples/maze_plr.py --run_name prio-topk --prioritization topk --seed 0
+python examples/maze_plr.py --run_name prio-topk --prioritization topk --seed 1
+python examples/maze_plr.py --run_name prio-topk --prioritization topk --seed 2
+python examples/maze_plr.py --run_name topk-k1 --prioritization topk --topk_k 1 --seed 0
+python examples/maze_plr.py --run_name topk-k1 --prioritization topk --topk_k 1 --seed 1
+python examples/maze_plr.py --run_name topk-k1 --prioritization topk --topk_k 1 --seed 2
+python examples/maze_plr.py --run_name topk-k16 --prioritization topk --topk_k 16 --seed 0
+python examples/maze_plr.py --run_name topk-k16 --prioritization topk --topk_k 16 --seed 1
+python examples/maze_plr.py --run_name topk-k16 --prioritization topk --topk_k 16 --seed 2
+python examples/maze_plr.py --run_name accel-edits1 --use_accel --num_edits 1 --seed 0
+python examples/maze_plr.py --run_name accel-edits1 --use_accel --num_edits 1 --seed 1
+python examples/maze_plr.py --run_name accel-edits1 --use_accel --num_edits 1 --seed 2
+python examples/maze_plr.py --run_name accel-edits5 --use_accel --num_edits 5 --seed 0
+python examples/maze_plr.py --run_name accel-edits5 --use_accel --num_edits 5 --seed 1
+python examples/maze_plr.py --run_name accel-edits5 --use_accel --num_edits 5 --seed 2
+python examples/maze_plr.py --run_name accel-edits10 --use_accel --num_edits 10 --seed 0
+python examples/maze_plr.py --run_name accel-edits10 --use_accel --num_edits 10 --seed 1
+python examples/maze_plr.py --run_name accel-edits10 --use_accel --num_edits 10 --seed 2
