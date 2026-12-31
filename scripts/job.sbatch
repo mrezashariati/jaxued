@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#SBATCH --job-rname=first-plr-un
+#SBATCH --job-name=plr-run
 #SBATCH --partition=L40S-DSA,RTXA6000,L40S,A100-PCI,A100-40GB,A100-80GB,A100-RP,RTX3090,batch
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

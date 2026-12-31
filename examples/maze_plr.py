@@ -551,6 +551,11 @@ def main(config=None, project="JAXUED_TEST"):
         log_dict.update({"return/mean": returns.mean()})
         log_dict.update({"eval_ep_lengths/mean": stats["eval_ep_lengths"].mean()})
 
+        # sequence of training branches in this block: D = new levels, R = replay, M = mutation
+        log_dict.update(
+            {"branch/sequence": "".join("DRM"[b] for b in np.asarray(stats["branch"]))}
+        )
+
         # level sampler
         log_dict.update(train_state_info["log"])
 
@@ -613,6 +618,7 @@ def main(config=None, project="JAXUED_TEST"):
     mutate_level = make_level_mutator_minimax(100)
 
     # And the level sampler
+    # level sampler is independent of the env i think.
     level_sampler = LevelSampler(
         capacity=config["level_buffer_capacity"],
         replay_prob=config["replay_prob"],
@@ -748,6 +754,7 @@ def main(config=None, project="JAXUED_TEST"):
             metrics = {
                 "losses": jax.tree_util.tree_map(lambda x: x.mean(), losses),
                 "mean_num_blocks": new_levels.wall_map.sum() / config["num_train_envs"],
+                "branch": jnp.int32(0),
             }
 
             train_state = train_state.replace(
@@ -822,6 +829,7 @@ def main(config=None, project="JAXUED_TEST"):
             metrics = {
                 "losses": jax.tree_util.tree_map(lambda x: x.mean(), losses),
                 "mean_num_blocks": levels.wall_map.sum() / config["num_train_envs"],
+                "branch": jnp.int32(1),
             }
 
             train_state = train_state.replace(
@@ -904,6 +912,7 @@ def main(config=None, project="JAXUED_TEST"):
                 "losses": jax.tree_util.tree_map(lambda x: x.mean(), losses),
                 "mean_num_blocks": child_levels.wall_map.sum()
                 / config["num_train_envs"],
+                "branch": jnp.int32(2),
             }
 
             train_state = train_state.replace(
