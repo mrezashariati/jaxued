@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=plr-ablation
-#SBATCH --array=1-42%10
+#SBATCH --job-name=accel-ablation
+#SBATCH --array=1-70%10
 #SBATCH --partition=L40S-DSA,RTXA6000,L40S,A100-PCI,A100-40GB,A100-80GB,A100-RP,RTX3090,batch
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
