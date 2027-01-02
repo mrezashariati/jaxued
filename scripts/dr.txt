@@ -1,0 +1,3 @@
+python examples/maze_dr.py --run_name dr-control --seed 27
+python examples/maze_dr.py --run_name dr-control --seed 28
+python examples/maze_dr.py --run_name dr-control --seed 29
