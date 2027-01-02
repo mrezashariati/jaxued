@@ -385,7 +385,7 @@ class LevelSampler:
                 jnp.empty_like(ord)
                 .at[ord]
                 .set(jnp.arange(self.capacity) < jnp.minimum(sampler["size"], k))
-            )
+            ).astype(jnp.bool)
             w_s = jax.nn.softmax(sampler["scores"], where=topk_mask)
         else:
             raise Exception(f'"{self.prioritization}" not a valid prioritization.')
