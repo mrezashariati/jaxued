@@ -353,7 +353,7 @@ def compute_score(config, dones, values, max_returns, advantages):
         raise ValueError(f"Unknown score function: {config['score_function']}")
 
 def main(config=None, project="JAXUED_TEST"):
-    run = wandb.init(config=config, project=project, group=config["group_name"], tags=["DR",])
+    run = wandb.init(config=config, project=project, group=config["run_name"], tags=["DR",])
     config = wandb.config
     
     wandb.define_metric("num_updates")
